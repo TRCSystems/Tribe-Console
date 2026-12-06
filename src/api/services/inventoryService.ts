@@ -1,6 +1,7 @@
 // src/api/services/inventoryService.ts - FINAL UPDATED VERSION WITH EXPENSE API FIXES
 import { loyaltyApiClient } from "@/api/apiClient";
 import useUserStore from "@/store/userStore";
+import { localDateString } from "@/utils/date";
 
 export interface StockItemRequest {
 	inventoryId: number;
@@ -597,7 +598,7 @@ class InventoryService {
 
 		if (!date) {
 			// Default to today's date in YYYY-MM-DD format
-			date = new Date().toISOString().split("T")[0];
+			date = localDateString();
 		}
 
 		try {
@@ -1225,7 +1226,7 @@ class InventoryService {
 		console.log("📦 Sold Items Request:", { merchantId, date });
 
 		if (!date) {
-			date = new Date().toISOString().split("T")[0];
+			date = localDateString();
 		}
 
 		try {
@@ -1265,7 +1266,7 @@ class InventoryService {
 				totalSalesAmount: 0,
 				numberOfTransactions: 0,
 				merchantId: merchantId,
-				date: date || new Date().toISOString().split("T")[0],
+				date: date || localDateString(),
 			};
 		}
 	}
@@ -1277,7 +1278,7 @@ class InventoryService {
 		console.log("📦 Reconciliation Request:", { merchantId, date });
 
 		if (!date) {
-			date = new Date().toISOString().split("T")[0];
+			date = localDateString();
 		}
 
 		try {
@@ -1324,7 +1325,7 @@ class InventoryService {
 		console.log("📦 Margin Report Request:", { merchantId, date });
 
 		if (!date) {
-			date = new Date().toISOString().split("T")[0];
+			date = localDateString();
 		}
 
 		try {

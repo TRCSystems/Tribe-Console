@@ -17,6 +17,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/ui/dialog";
 import { ScrollArea } from "@/ui/scroll-area";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/ui/table";
 import { useCanViewStockCountResults } from "@/utils/stock-visibility";
+import { localDateString } from "@/utils/date";
 
 /** Margin amount with % — or a dash when the cost wasn't recorded for this sale. */
 const MarginValue = ({ amount, pct }: { amount?: number | null; pct?: number | null }) => {
@@ -335,7 +336,7 @@ export default function ReconciliationPage() {
 	const [printMode, setPrintMode] = useState(false);
 
 	const queryParams = new URLSearchParams(location.search);
-	const initialDate = queryParams.get("date") || new Date().toISOString().split("T")[0];
+	const initialDate = queryParams.get("date") || localDateString();
 	const [selectedDate, setSelectedDate] = useState(initialDate);
 
 	const {
@@ -425,7 +426,7 @@ export default function ReconciliationPage() {
 							value={selectedDate}
 							onChange={handleDateChange}
 							className="border-0 bg-transparent focus:outline-none focus:ring-0 p-0 text-sm"
-							max={new Date().toISOString().split("T")[0]}
+							max={localDateString()}
 						/>
 					</div>
 					<UserRoleIndicator />

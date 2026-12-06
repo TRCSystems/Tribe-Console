@@ -120,6 +120,10 @@ export const frontendNavData: NavProps["data"] = [
 						title: "Expenses",
 						path: "/inventory/expenses",
 					},
+					{
+						title: "Reversals",
+						path: "/inventory/rollback",
+					},
 				],
 			},
 			{

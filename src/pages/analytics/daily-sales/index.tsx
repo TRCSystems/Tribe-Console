@@ -9,6 +9,7 @@ import { UserRoleIndicator } from "@/components/user-role-indicator";
 import { useMerchantId } from "@/store/userStore";
 import { Button } from "@/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui/card";
+import { localDateString } from "@/utils/date";
 
 export default function DailySalesPage() {
 	const location = useLocation();
@@ -16,7 +17,7 @@ export default function DailySalesPage() {
 	const merchantId = useMerchantId();
 
 	const queryParams = new URLSearchParams(location.search);
-	const initialDate = queryParams.get("date") || new Date().toISOString().split("T")[0];
+	const initialDate = queryParams.get("date") || localDateString();
 
 	const [selectedDate, setSelectedDate] = useState(initialDate);
 
@@ -125,7 +126,7 @@ export default function DailySalesPage() {
 							value={selectedDate}
 							onChange={handleDateChange}
 							className="border-0 bg-transparent focus:outline-none focus:ring-0 p-0 text-sm"
-							max={new Date().toISOString().split("T")[0]}
+							max={localDateString()}
 						/>
 					</div>
 					<UserRoleIndicator />

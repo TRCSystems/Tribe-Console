@@ -10,13 +10,14 @@ import { ScrollArea } from "@/ui/scroll-area";
 import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle } from "@/ui/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/ui/tabs";
 import { Text } from "@/ui/typography";
+import { localDateString } from "@/utils/date";
 
 export default function NoticeButton() {
 	const [drawerOpen, setDrawerOpen] = useState(false);
 	const [unreadCount, setUnreadCount] = useState(0);
 
 	// Use existing endpoints
-	const today = new Date().toISOString().split("T")[0];
+	const today = localDateString();
 	const { data: dailySales } = useQuery({
 		queryKey: ["daily-sales-notice", today],
 		queryFn: () => inventoryService.getDailySalesSummary(today),
@@ -90,7 +91,7 @@ export default function NoticeButton() {
 }
 
 function NoticeTab() {
-	const today = new Date().toISOString().split("T")[0];
+	const today = localDateString();
 
 	// Use existing endpoints
 	const {

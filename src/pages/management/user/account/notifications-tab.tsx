@@ -10,6 +10,7 @@ import { Badge } from "@/ui/badge";
 import { Button } from "@/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/ui/card";
 import { Switch } from "@/ui/switch";
+import { localDateString } from "@/utils/date";
 
 interface Transaction {
 	id: string;
@@ -33,7 +34,7 @@ interface DailyTransactionsResponse {
 }
 
 export default function NotificationsTab() {
-	const [today, _setToday] = useState(new Date().toISOString().split("T")[0]);
+	const [today, _setToday] = useState(localDateString());
 	const [lastRefresh, setLastRefresh] = useState(new Date());
 	const merchantId = useMerchantId();
 

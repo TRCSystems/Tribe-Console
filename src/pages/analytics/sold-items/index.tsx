@@ -12,6 +12,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui/
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/ui/dialog";
 import { ScrollArea } from "@/ui/scroll-area";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/ui/table";
+import { localDateString } from "@/utils/date";
 
 interface SummaryByItem {
 	timesSold: number;
@@ -119,7 +120,7 @@ export default function SoldItemsPage() {
 
 	// Get date from URL query parameter or default to today
 	const queryParams = new URLSearchParams(location.search);
-	const initialDate = queryParams.get("date") || new Date().toISOString().split("T")[0];
+	const initialDate = queryParams.get("date") || localDateString();
 
 	const [selectedDate, setSelectedDate] = useState(initialDate);
 	const [printMode, setPrintMode] = useState(false);
@@ -243,7 +244,7 @@ export default function SoldItemsPage() {
 							value={selectedDate}
 							onChange={handleDateChange}
 							className="border-0 bg-transparent focus:outline-none focus:ring-0 p-0 text-sm"
-							max={new Date().toISOString().split("T")[0]}
+							max={localDateString()}
 						/>
 					</div>
 					<UserRoleIndicator />

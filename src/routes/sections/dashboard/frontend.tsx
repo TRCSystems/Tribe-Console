@@ -81,6 +81,7 @@ export function getFrontendDashboardRoutes(): RouteObject[] {
 				{ path: "stock", element: Component("/pages/inventory/stock") },
 				{ path: "stock-count", element: Component("/pages/inventory/stock-count") },
 				{ path: "prices", element: Component("/pages/inventory/prices") },
+				{ path: "rollback", element: Component("/pages/inventory/rollback") },
 				{ path: "expenses", element: Component("/pages/inventory/expenses") },
 				{ path: "import", element: Component("/pages/inventory/import") },
 				{ path: "close-day", element: Component("/pages/inventory/close-day") },

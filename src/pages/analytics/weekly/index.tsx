@@ -23,6 +23,7 @@ import { Button } from "@/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/ui/tabs";
+import { localDateString } from "@/utils/date";
 
 // Security utility to protect sensitive data
 const secureData = {
@@ -701,8 +702,8 @@ export default function WeeklyAnalyticsPage() {
 		}
 
 		return {
-			start: startOfWeek.toISOString().split("T")[0],
-			end: endOfWeek.toISOString().split("T")[0],
+			start: localDateString(startOfWeek),
+			end: localDateString(endOfWeek),
 		};
 	};
 

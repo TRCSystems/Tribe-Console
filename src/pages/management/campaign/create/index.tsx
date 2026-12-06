@@ -12,6 +12,7 @@ import { Input } from "@/ui/input";
 import { Label } from "@/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/ui/select";
 import { Textarea } from "@/ui/textarea";
+import { localDateString } from "@/utils/date";
 
 export default function CreateCampaignPage() {
 	const navigate = useNavigate();
@@ -130,7 +131,7 @@ export default function CreateCampaignPage() {
 	};
 
 	// Set minimum date to today
-	const today = new Date().toISOString().split("T")[0];
+	const today = localDateString();
 
 	return (
 		<div className="space-y-6">
